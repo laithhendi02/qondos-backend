@@ -1,58 +1,50 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛠️ qondos - Backend RESTful API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![REST API](https://img.shields.io/badge/REST-API-blue?style=for-the-badge)
+![Sanctum](https://img.shields.io/badge/Laravel-Sanctum-orange?style=for-the-badge)
 
-## About Laravel
+**iFix Pro Backend** هو المحرك الأساسي (RESTful API) لمنصة خدمات الصيانة المنزلية المعتمدة على تحديد الموقع الجغرافي. يوفر النظام حلولاً متكاملة لإدارة طلبات العمالة والتواصل بين العملاء، الفنيين، ولوحة تحكم الإدارة.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🌟 المميزات الرئيسية (Key Features)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 👤 تطبيق العميل (Customer App)
+- **المصادقة وإدارة الحساب:** تسجيل الحساب، الدخول، وتحديث الملف الشخصي والموقع الجغرافي (Lat/Lng).
+- **طلبات الصيانة المباشرة:** إنشاء طلبات الصيانة بالصوت والصور وتحديد مواعيد الزيارة مع دعم الدفع النقدي والإلكتروني.
+- **الخدمات الخاصة (المزايدات):** إنشاء طلبات خاصة وتلقي عروض الأسعار (Bids) من الفنيين والموافقة عليها.
+- **نظام التقييم:** إمكانية تقييم الفنيين بعد إكمال الطلب.
 
-## Learning Laravel
+### 👷 تطبيق الفني (Technician App)
+- **التسجيل الذكي:** تقديم أوراق التوثيق (الهوية، الحساب البنكي، التخصص) للمراجعة الإدارية.
+- **نظام الموقع والجاهزية:** تصفية الطلبات القريبة بناءً على الموقع الجغرافي وخاصية التفرغ (Available/Unavailable).
+- **المحفظة المالية (Wallet):** تتبع الأرباح والمبالغ المعلقة وتقديم طلبات سحب الأرباح (Payouts).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 👨‍💼 لوحة تحكم الإدارة (Admin Panel)
+- **إدارة المستخدمين:** تفعيل وتجميد حسابات الفنيين والعملاء، وتزويد أرصدة المحافظ.
+- **إدارة الخدمات والمحتوى:** التحكم في كتالوج الخدمات وتحديث الشروط والأحكام.
+- **المالية والتقارير:** معالجة طلبات السحب وتوفير تقارير مالية شاملة للإيرادات والعمولات.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🛠️ البنية البرمجية (Architecture & Directory Structure)
 
-## Agentic Development
+تم تنظيم متحكمات المشروع (Controllers) وفق النمط البرمجي الصحيح لتوزيع المسؤوليات:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+app/Http/Controllers/Api/
+├── CustomerAuthController.php       # مصادقة العميل
+├── OrderController.php              # طلبات العميل
+├── ServiceController.php             # كتالوج الخدمات
+├── TechnicianAuthController.php   # مصادقة الفني
+├── TechnicianOrderController.php    # طلبات الفني
+├── TechnicianWalletController.php   # محفظة الفني
+└── Admin/                           # لوحة تحكم الإدارة
+    ├── ContentController.php        # إدارة المحتوى
+    ├── FinanceController.php        # إدارة المالية والتقارير
+    ├── ServiceController.php        # إدارة الخدمات
+    ├── SettingController.php        # إعدادات النظام
+    └── UserController.php           # إدارة المستخدمين
