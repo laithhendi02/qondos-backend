@@ -1,0 +1,2319 @@
+{
+  "info": {
+    "_postman_id": "bce4e241-b159-4295-a11f-3a6e669ce9c4",
+    "name": "Qondos-backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53819530"
+  },
+  "item": [
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "View main categories",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "phone",
+                  "value": "09123456781",
+                  "type": "text",
+                  "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b",
+                  "disabled": true
+                },
+                {
+                  "key": "password",
+                  "value": "12345678",
+                  "type": "text",
+                  "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/services/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "services",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View subcategories",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/services/categories/1/subcategories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "services",
+                "categories",
+                "1",
+                "subcategories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View subcategories maintenance",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/services/subcategories/6/maintenance",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "services",
+                "subcategories",
+                "6",
+                "maintenance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tree",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/services/tree",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "services",
+                "tree"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Auth Customer",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "محمد المحمد",
+                      "type": "text",
+                      "uuid": "afa51246-1924-4262-956d-42f96d6fa4f6"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "09193456787521",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b"
+                    },
+                    {
+                      "key": "city",
+                      "value": "دمشق",
+                      "type": "text",
+                      "uuid": "a477ff17-7b4a-4893-a2a4-713b024cdc06"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861"
+                    },
+                    {
+                      "key": "bank_name",
+                      "value": "damas",
+                      "type": "text",
+                      "uuid": "e4de0778-f933-4b8b-a797-807153854dad",
+                      "disabled": true
+                    },
+                    {
+                      "key": "language",
+                      "value": "ar",
+                      "type": "text",
+                      "uuid": "e95090f7-0e59-4844-86fd-5a4f1727e2f8"
+                    },
+                    {
+                      "key": "email",
+                      "value": "user.test@test.com",
+                      "type": "text",
+                      "uuid": "3f6dc87d-964f-4aaa-9b33-391ed0546d98"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/register",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();\r",
+                      "pm.collectionVariables.set(\"customer_token\", jsonData.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "09123456787521",
+                      "type": "text",
+                      "uuid": "8cc0b2a1-1518-4efd-8f3c-aa805dd6a936"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "58495504-8af0-4a41-9005-5231804021aa"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/login",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/customer/profile",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "0936442681",
+                      "type": "text",
+                      "uuid": "8cc0b2a1-1518-4efd-8f3c-aa805dd6a936"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "58495504-8af0-4a41-9005-5231804021aa"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/logout",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updateLocation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "lat",
+                    "value": "24.7136",
+                    "type": "text"
+                  },
+                  {
+                    "key": "lang",
+                    "value": "46.6735",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "lat",
+                      "value": "24.7136",
+                      "type": "text",
+                      "uuid": "8cc0b2a1-1518-4efd-8f3c-aa805dd6a936"
+                    },
+                    {
+                      "key": "lng",
+                      "value": "74.7136",
+                      "type": "text",
+                      "uuid": "58495504-8af0-4a41-9005-5231804021aa"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/location",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "location"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "New Request",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            },
+            {
+              "name": "language",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\r\n   \"language\":\"en\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/customer/language",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "language"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Customer orders",
+          "item": [
+            {
+              "name": "Create Order",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "service_id",
+                      "value": "9",
+                      "type": "text",
+                      "uuid": "142a9809-ca76-4fb9-a100-42495645bbf5"
+                    },
+                    {
+                      "key": "visit_time",
+                      "value": "immediate",
+                      "type": "text",
+                      "uuid": "1b018554-57c2-4bc9-8c4f-a191a3c82f86"
+                    },
+                    {
+                      "key": "payment_method",
+                      "value": "cash",
+                      "type": "text",
+                      "uuid": "fa014361-817f-4f51-90d4-97b56710969f"
+                    },
+                    {
+                      "key": "comment",
+                      "value": "سبليت",
+                      "type": "text",
+                      "uuid": "f27a7413-99cd-496f-9519-2bc604bdb6da"
+                    },
+                    {
+                      "key": "images",
+                      "type": "file",
+                      "uuid": "b66a79a2-732e-4e6b-b1bb-33fcb1d1bf40",
+                      "value": ""
+                    },
+                    {
+                      "key": "",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "dd5a230d-3ed1-42fe-95fa-04f7118055f8"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "View requests",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/customer/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "accept or reject order",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "action",
+                      "value": "accept",
+                      "type": "text",
+                      "uuid": "2f03f50d-b36e-4d20-bc47-736762014fa9"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders/11/confirm-technician",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders",
+                    "11",
+                    "confirm-technician"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "confirm-completion",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "rating",
+                      "value": "5",
+                      "type": "text",
+                      "uuid": "dd5a230d-3ed1-42fe-95fa-04f7118055f8"
+                    },
+                    {
+                      "key": "comment",
+                      "value": "its fast and good work",
+                      "type": "text",
+                      "uuid": "3253a15f-7bd5-440f-a49d-8f84dbb104f3"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/orders/11/confirm-completion",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "orders",
+                    "11",
+                    "confirm-completion"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Special orders",
+          "item": [
+            {
+              "name": "create special-orders",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "visit_time",
+                      "value": "immediate",
+                      "type": "text",
+                      "uuid": "75896c5d-154d-4fd2-8921-bb5ea33ffe19"
+                    },
+                    {
+                      "key": "comment",
+                      "value": "أحتاج إلى فحص غسالة الملابس",
+                      "type": "text",
+                      "uuid": "cb8a6752-d467-4a69-98fe-42ffaf9bb16a"
+                    },
+                    {
+                      "key": "payment_method",
+                      "value": "cash",
+                      "type": "text",
+                      "uuid": "3ef3e992-6f03-4825-956c-9ce879564f50"
+                    },
+                    {
+                      "key": "images",
+                      "value": "",
+                      "type": "text",
+                      "uuid": "f8b21936-278b-4408-b76f-aa294261dc47"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/special-orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "special-orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show bids",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/customer/special-orders/5/bids",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "special-orders",
+                    "5",
+                    "bids"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "accept or reject bid",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "action",
+                      "value": "accept",
+                      "type": "text",
+                      "uuid": "f743ec16-13d6-4968-85f0-2f03829343d6"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/customer/bids/1/decision",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bids",
+                    "1",
+                    "decision"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{customer_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "technician",
+      "item": [
+        {
+          "name": "Auth technician",
+          "item": [
+            {
+              "name": "register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "سالم",
+                      "type": "text",
+                      "uuid": "afa51246-1924-4262-956d-42f96d6fa4f6"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0912344678178",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b"
+                    },
+                    {
+                      "key": "city",
+                      "value": "damascuse",
+                      "type": "text",
+                      "uuid": "a477ff17-7b4a-4893-a2a4-713b024cdc06"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861"
+                    },
+                    {
+                      "key": "sub_category_id",
+                      "value": "4",
+                      "type": "text",
+                      "uuid": "d229be0f-e0e3-45ba-878a-d77439611db0"
+                    },
+                    {
+                      "key": "bank_name",
+                      "value": "damas",
+                      "type": "text",
+                      "uuid": "e4de0778-f933-4b8b-a797-807153854dad"
+                    },
+                    {
+                      "key": "language",
+                      "value": "ar",
+                      "type": "text",
+                      "uuid": "e95090f7-0e59-4844-86fd-5a4f1727e2f8"
+                    },
+                    {
+                      "key": "email",
+                      "value": "user.test@test.com",
+                      "type": "text",
+                      "uuid": "3f6dc87d-964f-4aaa-9b33-391ed0546d98"
+                    },
+                    {
+                      "key": "id_image",
+                      "type": "file",
+                      "uuid": "0be80037-5b32-455c-b710-781849a3b1ee",
+                      "src": "postman-cloud:///1f13e82b-de9e-4910-89db-9f625a28f0ff"
+                    },
+                    {
+                      "key": "profile_image",
+                      "type": "file",
+                      "uuid": "b5f1b09f-50ac-41b9-8a2d-f0d93e1ce6d2",
+                      "src": "postman-cloud:///1f13e82b-de9e-4910-89db-9f625a28f0ff"
+                    },
+                    {
+                      "key": "iban",
+                      "value": "ffffffdd",
+                      "type": "text",
+                      "uuid": "32af4d03-e9fd-4342-a3be-2565f9d95e11"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/register",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();\r",
+                      "pm.collectionVariables.set(\"technician_token\", jsonData.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "0912344678178",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861"
+                    },
+                    {
+                      "key": "language",
+                      "value": "ar",
+                      "type": "text",
+                      "uuid": "564d812f-2540-4b61-b5ae-ee10b71712bb",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/login",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "09123456781",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b",
+                      "disabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/logout",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "profile",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "09123456781",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b",
+                      "disabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/profile",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "toggle-availability",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "phone",
+                      "value": "09123456781",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b",
+                      "disabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/toggle-availability",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "toggle-availability"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update location",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "lat",
+                      "value": "24.7136",
+                      "type": "text",
+                      "uuid": "e879eb2f-e66a-4d1d-8724-1bc207504a0b"
+                    },
+                    {
+                      "key": "lng",
+                      "value": "74.7136",
+                      "type": "text",
+                      "uuid": "935b8536-9627-4c99-aa7c-dd2f6d60a861"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/location",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "location"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "language Copy",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\r\n   \"language\":\"en\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/technician/language",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "language"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Technicain Orders",
+          "item": [
+            {
+              "name": "View new technician requests",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/technician/orders/new",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "orders",
+                    "new"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Request accepted by technician",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/technician/orders/11/accept",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "orders",
+                    "11",
+                    "accept"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "complete",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/technician/orders/11/complete",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "orders",
+                    "11",
+                    "complete"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Special  orders",
+          "item": [
+            {
+              "name": "show special orders",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/technician/special-orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "special-orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "New Request",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "amount",
+                      "value": "255",
+                      "type": "text",
+                      "uuid": "9303cf88-5f8b-4d46-a3ba-493af1c5ef4b"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/special-orders/5/bid",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "special-orders",
+                    "5",
+                    "bid"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "wallet",
+          "item": [
+            {
+              "name": "view wallet",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/technician/wallet",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "wallet"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "payouts",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "amount",
+                      "value": "10",
+                      "type": "text",
+                      "uuid": "4148eef3-8500-439b-a51a-b7d25fd75992"
+                    },
+                    {
+                      "key": "receipt_image",
+                      "type": "file",
+                      "uuid": "62c45884-d983-40db-ab1a-fe9489ae6e03",
+                      "src": "postman-cloud:///1f13e82b-de9e-4910-89db-9f625a28f0ff"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/technician/wallet/payout",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "technician",
+                    "wallet",
+                    "payout"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{technician_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();\r",
+                      "pm.collectionVariables.set(\"admin_token\", jsonData.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Admin",
+                      "type": "text",
+                      "uuid": "816877e2-705e-441b-8f3f-d019c6bd111f",
+                      "disabled": true
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0555000000",
+                      "type": "text",
+                      "uuid": "0103a928-211a-4087-93dc-f48d09eeafaf"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123",
+                      "type": "text",
+                      "uuid": "d836997f-5c16-4f2a-8873-3a47d775ac56"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/admin/login",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "finance",
+          "item": [
+            {
+              "name": "payouts",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Admin",
+                      "type": "text",
+                      "uuid": "816877e2-705e-441b-8f3f-d019c6bd111f",
+                      "disabled": true
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0555000000",
+                      "type": "text",
+                      "uuid": "0103a928-211a-4087-93dc-f48d09eeafaf"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123",
+                      "type": "text",
+                      "uuid": "d836997f-5c16-4f2a-8873-3a47d775ac56"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/admin/payouts",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "payouts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "approved payout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Admin",
+                      "type": "text",
+                      "uuid": "816877e2-705e-441b-8f3f-d019c6bd111f",
+                      "disabled": true
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0555000000",
+                      "type": "text",
+                      "uuid": "0103a928-211a-4087-93dc-f48d09eeafaf"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123",
+                      "type": "text",
+                      "uuid": "d836997f-5c16-4f2a-8873-3a47d775ac56"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/admin/payouts/9/approve",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "payouts",
+                    "9",
+                    "approve"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Rejected payout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Admin",
+                      "type": "text",
+                      "uuid": "816877e2-705e-441b-8f3f-d019c6bd111f",
+                      "disabled": true
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0555000000",
+                      "type": "text",
+                      "uuid": "0103a928-211a-4087-93dc-f48d09eeafaf"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123",
+                      "type": "text",
+                      "uuid": "d836997f-5c16-4f2a-8873-3a47d775ac56"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/admin/payouts/7/reject",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "payouts",
+                    "7",
+                    "reject"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "report",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/finance/report",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "finance",
+                    "report"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "users management",
+          "item": [
+            {
+              "name": "users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/users?type=customer",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "customer"
+                    },
+                    {
+                      "key": "filter",
+                      "value": "blocked",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add new user",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "ahmad",
+                      "type": "text",
+                      "uuid": "ad50ac76-7dae-4244-9140-3822b82c9165"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "0963147285",
+                      "type": "text",
+                      "uuid": "eb2711a3-4af2-4bb9-b0fe-23984e31b6e4"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678",
+                      "type": "text",
+                      "uuid": "850f1265-1689-4506-8e6f-4081523e5338"
+                    },
+                    {
+                      "key": "city",
+                      "value": "damascus",
+                      "type": "text",
+                      "uuid": "d37442c2-97ca-4a67-bfec-c99e758e89aa"
+                    },
+                    {
+                      "key": "user_type",
+                      "value": "customer",
+                      "type": "text",
+                      "uuid": "a3dad07c-f93f-4935-b724-b46ac1ec351a"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{url}}/admin/users",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update user data",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"nahmad\",\r\n    \"city\":\"damas_suprep\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/users/5",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "5"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "view one user",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/users/4",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete user",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/users/4",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "change approved",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/users/18/toggle-approval",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "18",
+                    "toggle-approval"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "change available",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/users/2/toggle-block",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "2",
+                    "toggle-block"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "services",
+          "item": [
+            {
+              "name": "show services",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/services/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "services",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add service",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name_ar\": \"تبريد منعدم \",\r\n    \"name_en\": \"Fridge not cooling\",\r\n    \"type\": \"maintenance\",\r\n    \"parent_id\": 15,\r\n    \"price\": 200\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/services",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "services"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update service",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "\r\n{\r\n    \"type\": \"maintenance\",\r\n    \"price\": 300,\r\n    \"parent_id\":15\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/services/16",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "services",
+                    "16"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete services",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/services/16",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "services",
+                    "16"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "all services",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/services?type=sub",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "services"
+                  ],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "sub"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Content management",
+          "item": [
+            {
+              "name": "view all contacts",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/contents",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "view one type",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/admin/contents?type=terms",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents"
+                  ],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "terms"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "add term/contact",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"type\": \"contact\",\r\n    \"title\": \"الهاتف\",\r\n    \"body\": \"00966512345678\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/contents",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "display one",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/contents/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"body\": \"نص معدل للشروط...\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/contents/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"body\": \"نص معدل للشروط...\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/admin/contents/1",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "contents",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "setting",
+          "item": [
+            {
+              "name": "view all settings",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/admin/settings",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "settings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update maintenance_fee_percent",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"value\": \"15\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/settings/maintenance_fee_percent",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "settings",
+                    "maintenance_fee_percent"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update max_debt_limit",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"value\": \"400\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/settings/max_debt_limit",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "settings",
+                    "max_debt_limit"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update max_distance_km",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"value\": \"10\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/settings/max_distance_km",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "settings",
+                    "max_distance_km"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update special_fee_percent",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"value\": \"15\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/admin/settings/special_fee_percent",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "settings",
+                    "special_fee_percent"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{admin_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": ""
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "technician_token",
+      "value": ""
+    },
+    {
+      "key": "customer_token",
+      "value": ""
+    }
+  ]
+}
