@@ -1,4 +1,4 @@
-# 🛠️ qondos - Backend RESTful API
+# 🛠️ Qondos - Backend RESTful API
 
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
@@ -6,7 +6,7 @@
 ![REST API](https://img.shields.io/badge/REST-API-blue?style=for-the-badge)
 ![Sanctum](https://img.shields.io/badge/Laravel-Sanctum-orange?style=for-the-badge)
 
-**iFix Pro Backend** هو المحرك الأساسي (RESTful API) لمنصة خدمات الصيانة المنزلية المعتمدة على تحديد الموقع الجغرافي. يوفر النظام حلولاً متكاملة لإدارة طلبات العمالة والتواصل بين العملاء، الفنيين، ولوحة تحكم الإدارة.
+**Qondos Backend** هو المحرك الأساسي (RESTful API) لمنصة تطبيق **قندوس (Qondos)** لخدمات الصيانة المنزلية المعتمدة على تحديد الموقع الجغرافي. يوفر النظام حلولاً متكاملة لإدارة طلبات العمالة والتواصل بين العملاء، الفنيين، ولوحة تحكم الإدارة.
 
 ---
 
